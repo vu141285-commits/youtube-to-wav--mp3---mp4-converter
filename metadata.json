@@ -1,0 +1,6 @@
+{
+  "name": "YouTube to WAV, MP3 & MP4 Converter",
+  "description": "Paste a YouTube link to convert audio to WAV or MP3, or download video as MP4 using your local yt-dlp companion server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>YouTube to WAV, MP3 &amp; MP4 Converter</title>
+  <meta name="description" content="Xem video YouTube theo giao diện quen thuộc, lưu lịch sử, xem sau và chuyển đổi sang WAV, MP3 hoặc MP4 qua máy chủ yt-dlp." />
+  <meta property="og:title" content="YouTube to WAV, MP3 &amp; MP4 Converter" />
+  <meta property="og:description" content="Xem video YouTube theo giao diện quen thuộc, lưu lịch sử, xem sau và chuyển đổi sang WAV, MP3 hoặc MP4 qua máy chủ yt-dlp." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="appShell" id="appShell">
+  <header class="topbar">
+    <div class="topbarLeft">
+      <button id="menuToggleBtn" class="iconBtn" type="button" aria-label="Đóng hoặc mở thanh menu" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <button id="brandHomeBtn" class="brandBtn" type="button" aria-label="Về trang chủ">
+        <span class="ytMark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M10 8.2v7.6l6.4-3.8z"/></svg>
+        </span>
+        <span class="brandText">YouTube</span>
+        <span class="brandRegion">WAV</span>
+      </button>
+    </div>
+
+    <form id="topSearchForm" class="searchWrap" role="search" autocomplete="off">
+      <div class="searchField">
+        <input id="topSearchInput" type="text" inputmode="search" autocapitalize="off" spellcheck="false" placeholder="Tìm kiếm hoặc dán link YouTube..." aria-label="Tìm kiếm hoặc dán link YouTube" />
+        <button id="topClearBtn" class="searchInnerBtn" type="button" aria-label="Xóa nội dung" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button id="topPasteBtn" class="searchInnerBtn" type="button" title="Dán link từ clipboard" aria-label="Dán link từ clipboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
+        </button>
+      </div>
+      <button id="topSearchBtn" class="searchSubmit" type="submit" aria-label="Tìm kiếm hoặc mở video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </form>
+
+    <div class="topbarRight">
+      <button id="topConverterBtn" class="topActionBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>
+        <span>Chuyển đổi</span>
+      </button>
+      <button id="themeToggleBtn" class="iconBtn" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+        <svg class="iconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="iconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebarBackdrop" id="sidebarBackdrop" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+    <nav class="sideGroup">
+      <button class="sideItem active" type="button" data-nav="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Trang chủ</span>
+      </button>
+      <button class="sideItem" type="button" data-nav="shorts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 3.6c1.9-1.1 4.2.2 4.2 2.4 0 .9-.4 1.8-1.2 2.3l-1.9 1.2 1.9 1.1c1.9 1.1 2.5 3.6 1.3 5.4-.5.8-1.3 1.4-2.2 1.7l-9 3.7c-1.9.8-4.1-.2-4.8-2.1-.6-1.5-.1-3.3 1.2-4.3l1.5-1.1-1.6-.9c-1.9-1.1-2.5-3.5-1.4-5.4.5-.8 1.2-1.4 2.1-1.7l9.9-2.3z"/><path d="M10 9.5v5l4.2-2.5z"/></svg>
+        <span>Shorts</span>
+      </button>
+      <button class="sideItem" type="button" data-nav="webview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+        <span>WebView YouTube</span>
+      </button>
+      <button class="sideItem" type="button" data-nav="converter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>
+        <span>Chuyển đổi</span>
+      </button>
+    </nav>
+
+    <div class="sideDivider"></div>
+
+    <nav class="sideGroup" aria-label="Thư viện của bạn">
+      <div class="sideHeading">Bạn</div>
+      <button class="sideItem" type="button" data-nav="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+        <span>Video đã xem</span>
+      </button>
+      <button class="sideItem" type="button" data-nav="playlists">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8"/><path d="m17 13 5 3-5 3z"/></svg>
+        <span>Danh sách phát</span>
+      </button>
+      <button class="sideItem" type="button" data-nav="saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Xem sau</span>
+      </button>
+    </nav>
+
+    <div class="sideDivider"></div>
+
+    <nav class="sideGroup" aria-label="Công cụ">
+      <div class="sideHeading">Công cụ</div>
+      <button class="sideItem" type="button" data-nav="setup">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Cài đặt server</span>
+      </button>
+    </nav>
+
+    <div class="sideFoot">
+      Chỉ tải nội dung bạn có quyền sử dụng. Lịch sử và danh sách Xem sau được lưu ngay trên trình duyệt.
+    </div>
+  </aside>
+
+  <main class="mainContent" id="mainContent">
+    <!-- BROWSE VIEW (Home, History, Saved, Playlists) -->
+    <section id="browseView" class="browseView">
+      <div class="chipBar" id="chipBar" role="tablist" aria-label="Danh mục video">
+        <button class="catBtn active" type="button" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
+        <button class="catBtn" type="button" data-cat="music" role="tab" aria-selected="false">Âm nhạc</button>
+        <button class="catBtn" type="button" data-cat="mix" role="tab" aria-selected="false">Danh sách kết hợp</button>
+        <button class="catBtn" type="button" data-cat="gaming" role="tab" aria-selected="false">Trò chơi</button>
+        <button class="catBtn" type="button" data-cat="podcast" role="tab" aria-selected="false">Podcast</button>
+        <button class="catBtn" type="button" data-cat="news" role="tab" aria-selected="false">Tin tức</button>
+        <button class="catBtn" type="button" data-cat="live" role="tab" aria-selected="false">Trực tiếp</button>
+        <button class="catBtn" type="button" data-cat="diy" role="tab" aria-selected="false">Thủ công</button>
+        <button class="catBtn" type="button" data-cat="animation" role="tab" aria-selected="false">Hoạt hình</button>
+        <button class="catBtn" type="button" data-cat="arcade" role="tab" aria-selected="false">Trò chơi đi cảnh</button>
+        <button class="catBtn" type="button" data-cat="recent" role="tab" aria-selected="false">Mới tải lên gần đây</button>
+        <button class="catBtn" type="button" data-cat="watched" role="tab" aria-selected="false">Đã xem</button>
+        <button class="catBtn" type="button" data-cat="recommended" role="tab" aria-selected="false">Đề xuất mới</button>
+      </div>
+
+      <div id="quickServerBar" class="quickServerBar" hidden>
+        <div class="qsbLeft">
+          <span class="qsbLabel">Máy chủ yt-dlp</span>
+          <input id="quickServerInput" class="qsbInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://127.0.0.1:8765" aria-label="Địa chỉ máy chủ yt-dlp" />
+          <button id="quickServerBtn" class="btn ghost small" type="button">Kết nối</button>
+        </div>
+        <span id="quickServerMsg" class="qsbMsg"></span>
+      </div>
+
+      <div id="browseBanner" class="browseBanner" hidden></div>
+
+      <div class="browseHeader" id="browseHeader" hidden>
+        <div>
+          <h1 id="browseTitle" class="browseTitle"></h1>
+          <p id="browseSub" class="browseSub"></p>
+        </div>
+        <button id="clearHistoryBtn" class="btn ghost small" type="button" hidden>Xóa lịch sử</button>
+      </div>
+
+      <div id="savedPlaylistsWrap" class="savedPlaylistsWrap" hidden>
+        <div id="savedPlaylistsList" class="savedPlaylistsList"></div>
+      </div>
+
+      <div id="browseLoading" class="videoGrid" hidden aria-hidden="true">
+        <div class="vCardSkel"><div class="skelThumb"></div><div class="skelMeta"><div class="skelAvatar"></div><div class="skelLines"><div class="skelLine"></div><div class="skelLine short"></div></div></div></div>
+        <div class="vCardSkel"><div class="skelThumb"></div><div class="skelMeta"><div class="skelAvatar"></div><div class="skelLines"><div class="skelLine"></div><div class="skelLine short"></div></div></div></div>
+        <div class="vCardSkel"><div class="skelThumb"></div><div class="skelMeta"><div class="skelAvatar"></div><div class="skelLines"><div class="skelLine"></div><div class="skelLine short"></div></div></div></div>
+        <div class="vCardSkel"><div class="skelThumb"></div><div class="skelMeta"><div class="skelAvatar"></div><div class="skelLines"><div class="skelLine"></div><div class="skelLine short"></div></div></div></div>
+        <div class="vCardSkel"><div class="skelThumb"></div><div class="skelMeta"><div class="skelAvatar"></div><div class="skelLines"><div class="skelLine"></div><div class="skelLine short"></div></div></div></div>
+        <div class="vCardSkel"><div class="skelThumb"></div><div class="skelMeta"><div class="skelAvatar"></div><div class="skelLines"><div class="skelLine"></div><div class="skelLine short"></div></div></div></div>
+      </div>
+
+      <div id="videoGrid" class="videoGrid" hidden></div>
+
+      <div id="browseEmpty" class="browseEmpty">
+        <div class="emptyIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z"/></svg>
+        </div>
+        <h2 id="emptyTitle">Dán link YouTube để xem ngay</h2>
+        <p id="emptyDesc">Bạn có thể xem trực tiếp bất kỳ video hoặc danh sách phát YouTube nào ngay trên trình duyệt, rồi chuyển đổi sang WAV, MP3 hoặc MP4 khi cần.</p>
+        <div class="emptyActions">
+          <button id="emptyPasteBtn" class="btn primary" type="button">Dán link &amp; xem</button>
+          <button id="emptyConverterBtn" class="btn ghost" type="button">Mở trình chuyển đổi</button>
+          <button id="emptySetupBtn" class="btn ghost" type="button">Thiết lập tìm kiếm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATCH VIEW -->
+    <section id="watchView" class="watchView" hidden>
+      <div class="watchMain">
+        <div class="watchTopNav">
+          <button id="watchBackBtn" class="btn ghost small" type="button">&larr; Quay lại danh sách</button>
+          <button id="watchMiniBtn" class="btn ghost small" type="button">Thu nhỏ trình phát</button>
+          <button id="watchFsBtn" class="btn ghost small" type="button">Toàn màn hình</button>
+        </div>
+        <div class="watchPlayerWrap" id="watchPlayerWrap">
+          <div id="watchFsBar" class="watchFsBar" hidden>
+            <button id="watchExitFsBtn" class="watchFsAction" type="button" aria-label="Thoát toàn màn hình">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m12-6h4a2 2 0 0 1 2 2v4M3 15v4a2 2 0 0 0 2 2h4m12-6v4a2 2 0 0 1-2 2h-4"/></svg>
+              <span>Thoát toàn màn hình</span>
+            </button>
+            <button id="watchFsHomeBtn" class="watchFsAction is-close" type="button" aria-label="Đóng video về danh sách">
+              <span>Đóng</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <iframe
+            id="watchFrame"
+            title="Trình phát video YouTube"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <h1 id="watchTitle" class="watchTitle"></h1>
+        <div class="watchMetaRow">
+          <div class="watchChannel">
+            <div id="watchAvatar" class="chanAvatar" aria-hidden="true">Y</div>
+            <div class="watchChannelText">
+              <div id="watchAuthor" class="watchAuthor">YouTube</div>
+              <div id="watchMeta" class="watchMeta"></div>
+            </div>
+          </div>
+          <div class="watchActions">
+            <button id="watchSaveBtn" class="ytActionBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span id="watchSaveLabel">Xem sau</span>
+            </button>
+            <button id="watchCopyYtBtn" class="ytActionBtn" type="button">Chép link YouTube</button>
+            <button id="watchWavBtn" class="ytActionBtn accent" type="button">Tải WAV</button>
+            <button id="watchMp3Btn" class="ytActionBtn" type="button">Tải MP3</button>
+            <button id="watchMp4Btn" class="ytActionBtn" type="button">Tải MP4</button>
+            <a id="watchExternalLink" class="ytActionBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Mở YouTube</a>
+          </div>
+        </div>
+
+        <section class="watchDownloadPanel" id="watchDownloadPanel" aria-label="Link tải về từ server Python">
+          <div class="wdlHead">
+            <div>
+              <h2 class="wdlTitle">Link tải trực tiếp từ server.py</h2>
+              <p class="wdlSub">Dùng địa chỉ máy chủ yt-dlp của bạn để tải file trực tiếp hoặc sao chép link sang IDM / trình duyệt khác.</p>
+            </div>
+            <label class="wdlQualWrap">
+              <span>Chất lượng MP4</span>
+              <select id="watchQualSelect" aria-label="Chọn chất lượng video MP4">
+                <option value="2160">2160p 4K</option>
+                <option value="1440">1440p</option>
+                <option value="1080">1080p</option>
+                <option value="720" selected>720p</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wdlRows">
+            <div class="wdlRow">
+              <div class="wdlRowInfo">
+                <span class="wdlFmt">MP4 Video</span>
+                <input id="wdlMp4Url" class="wdlUrlInput" type="text" readonly aria-label="Link tải MP4 trực tiếp" />
+              </div>
+              <div class="wdlRowBtns">
+                <button id="wdlMp4Copy" class="btn ghost small" type="button">Chép link</button>
+                <a id="wdlMp4Link" class="btn primary small" href="#" target="_blank" rel="noopener noreferrer">Tải về</a>
+              </div>
+            </div>
+
+            <div class="wdlRow">
+              <div class="wdlRowInfo">
+                <span class="wdlFmt">MP3 128k</span>
+                <input id="wdlMp3Url" class="wdlUrlInput" type="text" readonly aria-label="Link tải MP3 trực tiếp" />
+              </div>
+              <div class="wdlRowBtns">
+                <button id="wdlMp3Copy" class="btn ghost small" type="button">Chép link</button>
+                <a id="wdlMp3Link" class="btn primary small" href="#" target="_blank" rel="noopener noreferrer">Tải về</a>
+              </div>
+            </div>
+
+            <div class="wdlRow">
+              <div class="wdlRowInfo">
+                <span class="wdlFmt">Audio gốc</span>
+                <input id="wdlAudioUrl" class="wdlUrlInput" type="text" readonly aria-label="Link tải âm thanh gốc trực tiếp" />
+              </div>
+              <div class="wdlRowBtns">
+                <button id="wdlAudioCopy" class="btn ghost small" type="button">Chép link</button>
+                <a id="wdlAudioLink" class="btn primary small" href="#" target="_blank" rel="noopener noreferrer">Tải về</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="wdlFoot" id="wdlServerNote">
+            Máy chủ hiện tại: <code id="wdlServerBase">http://127.0.0.1:8765</code> &middot; <button id="wdlServerEditBtn" class="linkBtn" type="button">Đổi địa chỉ server</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="watchSide" aria-label="Danh sách video tiếp theo">
+        <div class="upNextHead">
+          <div id="upNextTitle" class="upNextTitle">Tiếp theo</div>
+          <div id="upNextSub" class="upNextSub"></div>
+        </div>
+        <div id="upNextList" class="upNextList"></div>
+        <p id="upNextEmpty" class="upNextEmpty" hidden>Tìm kiếm thêm video hoặc tải một danh sách phát để xem danh sách đề xuất tại đây.</p>
+      </aside>
+    </section>
+
+    <!-- SHORTS VIEW -->
+    <section id="shortsView" class="shortsView" hidden>
+      <div class="shortsStage">
+        <div class="shortsPlayerBox">
+          <iframe
+            id="shortsFrame"
+            title="YouTube Shorts"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+          <div id="shortsEmpty" class="shortsEmpty">
+            <p>Dán link Shorts vào thanh tìm kiếm hoặc kết nối <code>server.py</code> để tải danh sách Shorts thật từ YouTube.</p>
+            <button id="shortsLoadBtn" class="btn primary small" type="button">Tải Shorts</button>
+          </div>
+        </div>
+
+        <div class="shortsControls">
+          <div class="shortsMeta">
+            <h2 id="shortsTitle" class="shortsTitle">YouTube Shorts</h2>
+            <p id="shortsAuthor" class="shortsAuthor"></p>
+          </div>
+          <div class="shortsNavBtns">
+            <button id="shortsPrevBtn" class="btn ghost small" type="button">&uarr; Video trước</button>
+            <button id="shortsNextBtn" class="btn primary small" type="button">Video tiếp theo &darr;</button>
+          </div>
+          <div class="shortsDlBtns">
+            <a id="shortsMp4Link" class="btn ghost small" href="#" target="_blank" rel="noopener noreferrer">Tải MP4</a>
+            <a id="shortsMp3Link" class="btn ghost small" href="#" target="_blank" rel="noopener noreferrer">Tải MP3</a>
+            <button id="shortsOpenWatchBtn" class="btn ghost small" type="button">Xem đầy đủ &amp; chép link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBVIEW YOUTUBE VIEW -->
+    <section id="webviewView" class="webviewView" hidden>
+      <form id="webviewBar" class="webviewBar" autocomplete="off">
+        <input id="webviewUrlInput" class="webviewUrlInput" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=... hoặc https://www.youtube.com/shorts/..." aria-label="Địa chỉ WebView YouTube" />
+        <button id="webviewGoBtn" class="btn primary small" type="submit">Mở</button>
+        <button id="webviewReloadBtn" class="btn ghost small" type="button">Tải lại</button>
+        <a id="webviewExtLink" class="btn ghost small" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">Mở tab YouTube</a>
+      </form>
+
+      <div class="webviewQuickBar">
+        <button class="catBtn" type="button" data-wv-cat="recent">Trang chủ</button>
+        <button class="catBtn" type="button" data-wv-cat="shorts">Shorts</button>
+        <button class="catBtn" type="button" data-wv-cat="music">Âm nhạc</button>
+        <button class="catBtn" type="button" data-wv-cat="news">Tin tức</button>
+        <button class="catBtn" type="button" data-wv-cat="gaming">Trò chơi</button>
+        <button class="catBtn" type="button" data-wv-cat="podcast">Podcast</button>
+      </div>
+
+      <div id="webviewFrameWrap" class="webviewFrameWrap" hidden>
+        <iframe
+          id="webviewFrame"
+          title="WebView YouTube"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+
+      <div id="webviewNotice" class="webviewNotice">
+        <strong>Lưu ý trình duyệt:</strong> YouTube chặn nhúng trực tiếp trang chủ <code>www.youtube.com</code> trong khung iframe. Dán bất kỳ link video, Shorts hoặc danh sách phát nào vào thanh địa chỉ phía trên để xem ngay trong WebView này — hoặc bấm <b>Mở tab YouTube</b>, sao chép link video rồi dán lại đây để xem &amp; tải về.
+      </div>
+    </section>
+
+    <!-- CONVERTER VIEW (all original IDs preserved) -->
+    <section id="converterView" class="converterView" hidden>
+      <div class="wrap">
+        <div class="convTopNav">
+          <button id="backToWatchBtn" class="btn ghost small" type="button" hidden>&larr; Quay lại xem video</button>
+        </div>
+
+        <header class="hero">
+          <div class="mark">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="2.6" height="6" rx="1.3"/><rect x="6.4" y="5.5" width="2.6" height="13" rx="1.3"/><rect x="10.8" y="2.5" width="2.6" height="19" rx="1.3"/><rect x="15.2" y="7" width="2.6" height="10" rx="1.3"/><rect x="19.6" y="10" width="2.6" height="4" rx="1.3"/></svg>
+          </div>
+          <h1>YouTube <span class="to">to</span> WAV &middot; MP3 &middot; MP4</h1>
+          <p class="lede">Paste a link, then pull the audio as an uncompressed <code>.wav</code> file, a ready <code>.mp3</code>, or the video as an <code>.mp4</code> &mdash; resolved by your own yt-dlp server, finished in your browser.</p>
+        </header>
+
+        <section class="panel">
+          <div class="modeBar" id="modeBar" role="tablist" aria-label="Output format">
+            <button class="modeBtn active" data-mode="wav" type="button" role="tab" aria-selected="true">
+              <svg class="mIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>
+              <span class="mText"><b>WAV</b><i>lossless audio</i></span>
+            </button>
+            <button class="modeBtn" data-mode="mp3" type="button" role="tab" aria-selected="false">
+              <svg class="mIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+              <span class="mText"><b>MP3</b><i>compressed audio</i></span>
+            </button>
+            <button class="modeBtn" data-mode="mp4" type="button" role="tab" aria-selected="false">
+              <svg class="mIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M10 9.4v5.2l4.6-2.6z"/></svg>
+              <span class="mText"><b>MP4</b><i>video</i></span>
+            </button>
+          </div>
+          <div class="inputRow">
+            <div class="field">
+              <svg class="fieldIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+              <input id="urlInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=... or playlist?list=...">
+              <button id="clearBtn" class="clearBtn" type="button" aria-label="Clear link" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <button id="pasteBtn" class="btn ghost" type="button">Paste</button>
+            <button id="goBtn" class="btn primary" type="button">Convert</button>
+          </div>
+          <div class="hintRow"><span id="urlHint" class="urlHint">Watch, youtu.be, /shorts, /embed, /live and playlist links all work</span></div>
+          <div class="srvRow">
+            <span class="srvLabel">yt-dlp server</span>
+            <input id="serverInput" class="srvInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://127.0.0.1:8765">
+            <button id="serverTestBtn" class="btn ghost small" type="button">Test</button>
+            <span id="serverStatus" class="srvStatus"></span>
+            <span class="srvNote">Your video links are sent to this server &mdash; your own machine by default (<code>http://127.0.0.1:8765</code>). Nothing is sent to any third party.</span>
+          </div>
+          <div id="errorEl" class="error" hidden></div>
+        </section>
+
+        <div id="progressPanel" class="panel progressPanel" hidden>
+          <div class="prow">
+            <span id="stageEl" class="stage">Working</span>
+            <span id="pctEl" class="pct"></span>
+          </div>
+          <div class="bar"><div id="barFill"></div></div>
+          <div class="prow detailRow">
+            <span id="detailEl" class="detail"></span>
+            <button id="cancelBtn" class="btn ghost small" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div id="videoPanel" class="panel videoPanel" hidden>
+          <div class="thumbBox">
+            <img id="thumbImg" alt="" referrerpolicy="no-referrer">
+            <span class="thumbPlay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
+          </div>
+          <div class="vinfo">
+            <div id="videoTitle" class="vtitle"></div>
+            <div id="videoMeta" class="vmeta"></div>
+          </div>
+          <button id="watchFromPanelBtn" class="btn ghost small" type="button">Xem video</button>
+        </div>
+
+        <div id="playlistPanel" class="panel playlistPanel" hidden>
+          <div class="plHead">
+            <div class="plHeadText">
+              <div class="sectionLabel">Playlist</div>
+              <div id="plTitle" class="plTitle"></div>
+              <div id="plMeta" class="vmeta"></div>
+              <div id="plNote" class="plNote" hidden></div>
+            </div>
+            <div class="plActions">
+              <button id="plSelectAllBtn" class="btn ghost small" type="button">All</button>
+              <button id="plSelectNoneBtn" class="btn ghost small" type="button">None</button>
+            </div>
+          </div>
+          <div class="plToolbar">
+            <span id="plCountEl" class="plCount"></span>
+            <div class="plBtns">
+              <button id="plCancelBtn" class="btn ghost" type="button" hidden>Cancel</button>
+              <button id="plDownloadBtn" class="btn primary" type="button">Download selected</button>
+            </div>
+          </div>
+          <div id="plStatus" class="plStatus" hidden></div>
+          <div id="plList" class="plList"></div>
+          <p class="note">Finished tracks are packed into a single <b>.zip</b> and downloaded once at the end &mdash; one save prompt instead of one per video. The files inside are exactly what you'd get individually (WAV encoded on-device; MP3 and MP4 finished by your yt-dlp server). Very large batches fall back to separate downloads instead.</p>
+        </div>
+
+        <div id="optionsPanel" class="panel">
+          <div class="sectionLabel">Output settings</div>
+          <div id="wavOpts">
+            <div class="optGrid">
+              <label class="opt"><span>Sample rate</span>
+                <select id="srSelect">
+                  <option value="orig">Original</option>
+                  <option value="44100">44,100 Hz</option>
+                  <option value="48000">48,000 Hz</option>
+                  <option value="96000">96,000 Hz</option>
+                  <option value="22050">22,050 Hz</option>
+                </select>
+              </label>
+              <label class="opt"><span>Bit depth</span>
+                <select id="depthSelect">
+                  <option value="16">16-bit PCM</option>
+                  <option value="24">24-bit PCM</option>
+                  <option value="32">32-bit float</option>
+                </select>
+              </label>
+              <label class="opt"><span>Channels</span>
+                <select id="chSelect">
+                  <option value="orig">Original</option>
+                  <option value="2">Stereo</option>
+                  <option value="1">Mono</option>
+                </select>
+              </label>
+            </div>
+            <label class="check"><input type="checkbox" id="normChk"><span>Peak normalize to &minus;1 dBFS</span></label>
+          </div>
+          <div id="mp3Opts" hidden>
+            <p class="note">Encoded to MP3 at <b>128 kbps</b> by your yt-dlp server (it needs <b>ffmpeg</b> installed for this). Want it uncompressed instead? Switch to the <b>.wav</b> tab: same source audio, decoded and written to PCM on your device.</p>
+          </div>
+          <div id="mp4Opts" hidden>
+            <div class="optGrid one">
+              <label class="opt"><span>Video quality</span>
+                <select id="qualSelect">
+                  <option value="2160">2160p 4K</option>
+                  <option value="1440">1440p</option>
+                  <option value="1080">1080p</option>
+                  <option value="720" selected>720p</option>
+                  <option value="480">480p</option>
+                  <option value="360">360p</option>
+                </select>
+              </label>
+            </div>
+            <p class="note">Video is merged to MP4 by yt-dlp on your server &mdash; nothing is uploaded anywhere. Merging needs <b>ffmpeg</b> on the server (above 360p the picture and sound are separate streams); without it you get the best progressive MP4 instead. Big files may hit the in-browser size guard &mdash; pick a lower quality if so.</p>
+          </div>
+        </div>
+
+        <details class="panel setup" id="setupDetails">
+          <summary>Server setup <span>one minute, once</span></summary>
+          <ol>
+            <li>Install <b>yt-dlp</b> (<code>pip install yt-dlp</code>) and <b>ffmpeg</b> (needed for MP3 and merged MP4).</li>
+            <li>Get the server: <button id="serverDlBtn" class="btn ghost small" type="button">Download server.py</button></li>
+            <li>Run <code>python server.py</code> and keep that window open &mdash; it listens on <code>http://localhost:8765</code>.</li>
+            <li>Press <b>Test</b> in the yt-dlp server row above. If the server runs somewhere else, type that address first.</li>
+          </ol>
+          <p class="note">Keep the server on your own machine &mdash; it has no password, so don't expose it to the internet. Still failing after starting it? Press <b>Test</b> once more (it retries via <code>127.0.0.1</code> automatically), and make sure no firewall is blocking local connections.</p>
+        </details>
+
+        <div id="resultPanel" class="panel resultPanel" hidden>
+          <div class="resultHead">
+            <span class="sectionLabel">Result</span>
+            <span id="readyPill" class="readyPill">Ready</span>
+          </div>
+          <div id="waveSection">
+            <div class="sectionLabel">Waveform <span class="hint">click to seek</span></div>
+            <canvas id="waveCanvas" class="wave"></canvas>
+            <audio id="audioEl" controls preload="metadata"></audio>
+          </div>
+          <div id="videoSection" hidden>
+            <div class="sectionLabel">Preview</div>
+            <video id="videoEl" controls playsinline preload="auto"></video>
+          </div>
+          <div id="mp3Section" hidden>
+            <div class="sectionLabel">Preview</div>
+            <audio id="mp3AudioEl" controls preload="metadata"></audio>
+          </div>
+          <div id="statsEl" class="stats"></div>
+          <button id="downloadBtn" class="btn primary wide" type="button">Download .wav</button>
+        </div>
+
+        <p class="foot">YouTube is resolved through your own yt-dlp server (see Server setup above), then finished in your browser &mdash; WAV is encoded on-device, MP3/MP4 arrive finished from the server. Only download content you have the rights to.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<style>
+  :root{
+    --bg:#ffffff;
+    --bgSoft:#f9f9f9;
+    --surface:#f2f2f2;
+    --surfaceHi:#e5e5e5;
+    --panel:#ffffff;
+    --panelHi:#f4f4f5;
+    --line:rgba(15,23,42,0.12);
+    --lineHi:rgba(15,23,42,0.24);
+    --txt:#0f0f0f;
+    --dim:#606060;
+    --accent:#ff0033;
+    --accent2:#ff4e2a;
+    --ok:#15803d;
+    --okBg:rgba(21,128,61,0.1);
+    --okLine:rgba(21,128,61,0.28);
+    --bad:#dc2626;
+    --badBg:rgba(220,38,38,0.08);
+    --badLine:rgba(220,38,38,0.28);
+    --warnTxt:#9a3412;
+    --warnBg:rgba(234,88,12,0.08);
+    --warnLine:rgba(234,88,12,0.26);
+    --chipActiveBg:#0f0f0f;
+    --chipActiveTxt:#ffffff;
+    --sidebarW:240px;
+    --topbarH:56px;
+    --dl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E");
+    color-scheme:light;
+  }
+
+  [data-theme="dark"]{
+    --bg:#0f0f0f;
+    --bgSoft:#141414;
+    --surface:#272727;
+    --surfaceHi:#383838;
+    --panel:#181818;
+    --panelHi:#242424;
+    --line:rgba(255,255,255,0.12);
+    --lineHi:rgba(255,255,255,0.24);
+    --txt:#f1f1f1;
+    --dim:#aaaaaa;
+    --accent:#ff2d55;
+    --accent2:#ff6b2c;
+    --ok:#3ddc84;
+    --okBg:rgba(61,220,132,0.12);
+    --okLine:rgba(61,220,132,0.32);
+    --bad:#ff6b7d;
+    --badBg:rgba(255,45,85,0.12);
+    --badLine:rgba(255,45,85,0.34);
+    --warnTxt:#fdba74;
+    --warnBg:rgba(255,122,24,0.1);
+    --warnLine:rgba(255,122,24,0.3);
+    --chipActiveBg:#f1f1f1;
+    --chipActiveTxt:#0f0f0f;
+    color-scheme:dark;
+  }
+
+  *, *::before, *::after{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+
+  html, body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  button, input, select{ font-family:inherit; }
+
+  /* ===== Top Bar ===== */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:40;
+    height:var(--topbarH);
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:0 16px;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .topbarLeft{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+  .iconBtn{
+    width:40px; height:40px; border-radius:999px; border:0; background:transparent;
+    color:var(--txt); display:grid; place-items:center; cursor:pointer;
+    transition:background 150ms ease;
+    flex:0 0 auto;
+  }
+  .iconBtn:hover{ background:var(--surface); }
+  .iconBtn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .iconBtn svg{ width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  .iconSun{ display:none; }
+  [data-theme="dark"] .iconSun{ display:block; }
+  [data-theme="dark"] .iconMoon{ display:none; }
+
+  .brandBtn{
+    display:inline-flex; align-items:center; gap:7px; border:0; background:transparent;
+    color:var(--txt); padding:6px 6px; border-radius:10px; cursor:pointer;
+    white-space:nowrap;
+  }
+  .brandBtn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .ytMark{
+    width:30px; height:21px; border-radius:6px;
+    background:var(--accent); display:grid; place-items:center; flex:0 0 auto;
+  }
+  .ytMark svg{ width:14px; height:14px; fill:#fff; }
+  .brandText{ font-size:18px; font-weight:800; letter-spacing:-0.03em; line-height:1; }
+  .brandRegion{ font-size:10px; font-weight:700; color:var(--dim); align-self:flex-start; margin-top:2px; letter-spacing:0.04em; }
+
+  .searchWrap{
+    flex:1 1 540px; max-width:620px; min-width:0;
+    display:flex; align-items:stretch; height:40px;
+  }
+  .searchField{
+    flex:1; min-width:0; display:flex; align-items:center;
+    background:var(--bg); border:1px solid var(--lineHi); border-right:0;
+    border-radius:999px 0 0 999px; padding:0 6px 0 16px;
+    transition:border-color 150ms ease;
+  }
+  .searchField:focus-within{ border-color:#1a73e8; }
+  #topSearchInput{
+    flex:1; min-width:0; border:0; outline:0; background:transparent;
+    color:var(--txt); font-size:14.5px; padding:0 6px 0 0;
+  }
+  #topSearchInput::placeholder{ color:var(--dim); }
+  .searchInnerBtn{
+    width:30px; height:30px; border:0; border-radius:999px; background:transparent;
+    color:var(--dim); display:grid; place-items:center; cursor:pointer; flex:0 0 auto;
+    transition:background 150ms ease, color 150ms ease;
+  }
+  .searchInnerBtn:hover{ background:var(--surface); color:var(--txt); }
+  .searchInnerBtn svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .searchSubmit{
+    width:58px; border:1px solid var(--lineHi); border-radius:0 999px 999px 0;
+    background:var(--surface); color:var(--txt); display:grid; place-items:center;
+    cursor:pointer; flex:0 0 auto; transition:background 150ms ease;
+  }
+  .searchSubmit:hover{ background:var(--surfaceHi); }
+  .searchSubmit svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; }
+
+  .topbarRight{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .topActionBtn{
+    height:36px; display:inline-flex; align-items:center; gap:7px;
+    border:1px solid var(--line); border-radius:999px; padding:0 14px;
+    background:var(--surface); color:var(--txt); font-size:13.5px; font-weight:600;
+    cursor:pointer; white-space:nowrap; transition:background 150ms ease;
+  }
+  .topActionBtn:hover{ background:var(--surfaceHi); }
+  .topActionBtn svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; }
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    position:fixed; top:var(--topbarH); left:0; bottom:0; z-index:30;
+    width:var(--sidebarW);
+    background:var(--bg);
+    border-right:1px solid var(--line);
+    padding:12px 10px 20px;
+    overflow-y:auto;
+    display:flex; flex-direction:column; gap:6px;
+    transition:width 180ms ease, transform 180ms ease;
+  }
+  .sideGroup{ display:flex; flex-direction:column; gap:2px; }
+  .sideHeading{
+    font-size:12px; font-weight:700; color:var(--dim);
+    padding:6px 12px 4px; letter-spacing:0.01em;
+  }
+  .sideItem{
+    display:flex; align-items:center; gap:16px; width:100%;
+    border:0; border-radius:10px; background:transparent; color:var(--txt);
+    padding:10px 12px; font-size:14px; font-weight:500; text-align:left;
+    cursor:pointer; white-space:nowrap; transition:background 150ms ease;
+  }
+  .sideItem:hover{ background:var(--surface); }
+  .sideItem.active{ background:var(--surface); font-weight:700; }
+  .sideItem:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+  .sideItem svg{ width:21px; height:21px; flex:0 0 auto; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .sideDivider{ height:1px; background:var(--line); margin:6px 8px; }
+  .sideFoot{
+    margin-top:auto; padding:12px 12px 0;
+    font-size:11.5px; line-height:1.5; color:var(--dim);
+  }
+  .sidebarBackdrop{
+    position:fixed; inset:0; z-index:25;
+    background:rgba(0,0,0,0.45);
+  }
+
+  /* Collapsed desktop rail */
+  .appShell.sidebar-collapsed .sidebar{ width:76px; padding:12px 6px; }
+  .appShell.sidebar-collapsed .sideHeading,
+  .appShell.sidebar-collapsed .sideDivider,
+  .appShell.sidebar-collapsed .sideFoot{ display:none; }
+  .appShell.sidebar-collapsed .sideItem{
+    flex-direction:column; gap:5px; padding:10px 4px; font-size:10.5px; text-align:center;
+    white-space:normal; line-height:1.2;
+  }
+  .appShell.sidebar-collapsed .mainContent{ margin-left:76px; }
+
+  /* ===== Main Content ===== */
+  .mainContent{
+    margin-top:var(--topbarH);
+    margin-left:var(--sidebarW);
+    min-height:calc(100vh - var(--topbarH));
+    transition:margin-left 180ms ease;
+  }
+
+  /* ===== Browse View ===== */
+  .browseView{ padding:0 24px 48px; max-width:1680px; margin:0 auto; }
+
+  .chipBar{
+    position:sticky; top:var(--topbarH); z-index:20;
+    display:flex; align-items:center; gap:10px;
+    padding:12px 0;
+    background:var(--bg);
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .chipBar::-webkit-scrollbar{ display:none; }
+  .catBtn{
+    flex:0 0 auto; height:32px; padding:0 13px; border-radius:8px; border:0;
+    background:var(--surface); color:var(--txt);
+    font-size:13.5px; font-weight:600; white-space:nowrap;
+    cursor:pointer; transition:background 150ms ease, color 150ms ease;
+  }
+  .catBtn:hover{ background:var(--surfaceHi); }
+  .catBtn.active{ background:var(--chipActiveBg); color:var(--chipActiveTxt); }
+  .catBtn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+  .browseBanner{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding:10px 14px; margin:4px 0 16px; border-radius:10px;
+    background:var(--surface); border:1px solid var(--line);
+    font-size:13.5px; color:var(--dim); line-height:1.45;
+  }
+  .browseBanner.is-err{ background:var(--badBg); border-color:var(--badLine); color:var(--bad); }
+
+  .browseHeader{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+    margin:6px 0 18px;
+  }
+  .browseTitle{ margin:0; font-size:22px; font-weight:800; letter-spacing:-0.02em; }
+  .browseSub{ margin:4px 0 0; font-size:13.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+
+  .savedPlaylistsWrap{ margin-bottom:24px; }
+  .savedPlaylistsList{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 16px; padding-top:12px; }
+  .savedPlCard{
+    position:relative; display:flex; flex-direction:column; gap:10px;
+    padding:8px; margin:-8px; border-radius:16px; border:0;
+    background:transparent; cursor:pointer;
+    text-align:left; color:var(--txt); transition:background 180ms ease;
+  }
+  .savedPlCard:hover{ background:var(--surface); }
+  .savedPlThumbWrap{
+    position:relative; width:100%; aspect-ratio:16/9; margin-top:8px;
+  }
+  .savedPlThumbWrap::before,
+  .savedPlThumbWrap::after{
+    content:""; position:absolute; left:50%; transform:translateX(-50%);
+    height:10px; border-radius:8px 8px 0 0; z-index:0;
+  }
+  .savedPlThumbWrap::before{
+    top:-8px; width:86%; background:var(--line);
+  }
+  .savedPlThumbWrap::after{
+    top:-4px; width:93%; background:var(--lineHi);
+  }
+  .savedPlThumb{
+    position:relative; z-index:1;
+    width:100%; height:100%; border-radius:12px; object-fit:cover; background:var(--panelHi);
+    display:block;
+  }
+  .savedPlBadge{
+    position:absolute; right:8px; bottom:8px; z-index:2;
+    background:rgba(0,0,0,0.82); color:#fff;
+    font-size:12px; font-weight:600; line-height:1;
+    padding:4px 7px; border-radius:5px;
+    font-variant-numeric:tabular-nums;
+  }
+  .savedPlTitle{ font-size:15px; font-weight:700; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .savedPlMeta{ font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums; }
+
+  /* Video Grid */
+  .videoGrid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:26px 16px;
+    padding-top:10px;
+  }
+  .vCard{
+    position:relative; display:flex; flex-direction:column; gap:10px; min-width:0;
+    padding:8px; margin:-8px; border-radius:16px;
+    transition:background 180ms ease;
+  }
+  .vCard:hover,
+  .vCard.menu-open{ background:var(--cardHoverBg, var(--surface)); }
+  .vCardThumbBtn{
+    position:relative; display:block; width:100%; aspect-ratio:16/9;
+    padding:0; border:0; border-radius:12px; overflow:hidden;
+    background:var(--surface); cursor:pointer;
+  }
+  .vCardThumbBtn img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform 200ms ease;
+  }
+  .vCardThumbBtn:hover img{ transform:scale(1.02); }
+  .vCardThumbFallback{
+    position:absolute; inset:0; display:grid; place-items:center;
+    color:var(--dim); font-size:13px; font-weight:600;
+  }
+  .vCardDur{
+    position:absolute; right:8px; bottom:8px;
+    background:rgba(0,0,0,0.82); color:#fff;
+    font-size:12px; font-weight:600; line-height:1;
+    padding:4px 6px; border-radius:5px;
+    font-variant-numeric:tabular-nums;
+    display:inline-flex; align-items:center; gap:4px;
+  }
+  .vCardBody{ display:flex; align-items:flex-start; gap:11px; min-width:0; }
+  .chanAvatar{
+    width:36px; height:36px; border-radius:999px; flex:0 0 auto;
+    display:grid; place-items:center; color:#fff;
+    font-size:14px; font-weight:700; text-transform:uppercase;
+    user-select:none; overflow:hidden; position:relative;
+  }
+  .chanAvatar img{
+    width:100%; height:100%; object-fit:cover; border-radius:999px; display:block;
+  }
+  .vCardText{ flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .vCardTitleBtn{
+    border:0; padding:0; background:transparent; color:var(--txt);
+    text-align:left; font-size:15px; font-weight:700; line-height:1.38;
+    cursor:pointer;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .vCardTitleBtn:hover{ color:var(--txt); }
+  .vCardMeta{ font-size:13px; color:var(--dim); line-height:1.4; font-variant-numeric:tabular-nums; }
+  .vCardMoreWrap{ position:relative; flex:0 0 auto; }
+  .vCardSaveBtn{
+    width:32px; height:32px; border:0; border-radius:999px; flex:0 0 auto;
+    background:transparent; color:var(--txt); opacity:0.75; display:grid; place-items:center;
+    cursor:pointer; transition:background 150ms ease, opacity 150ms ease;
+  }
+  .vCardSaveBtn:hover{ background:rgba(127,127,127,0.18); opacity:1; }
+  .vCardSaveBtn.is-saved{ color:var(--accent); opacity:1; }
+  .vCardSaveBtn svg{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .vCardSaveBtn.is-saved svg{ fill:currentColor; }
+
+  .vCardMenu{
+    position:absolute; right:0; top:34px; z-index:45;
+    min-width:210px; padding:6px; border-radius:12px;
+    background:var(--panel); border:1px solid var(--lineHi);
+    box-shadow:0 12px 32px rgba(0,0,0,0.22);
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .vCardMenuItem{
+    display:flex; align-items:center; gap:10px; width:100%;
+    border:0; border-radius:8px; padding:9px 10px;
+    background:transparent; color:var(--txt); text-decoration:none;
+    font-size:13.5px; font-weight:500; text-align:left; cursor:pointer;
+    white-space:nowrap; transition:background 140ms ease;
+  }
+  .vCardMenuItem:hover{ background:var(--surface); }
+  .vCardMenuItem svg{ width:16px; height:16px; flex:0 0 auto; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .vCardMenuSep{ height:1px; background:var(--line); margin:4px 6px; }
+
+  @media (max-width:1180px){
+    .savedPlaylistsList{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width:680px){
+    .savedPlaylistsList{ grid-template-columns:minmax(0, 1fr); }
+  }
+
+  /* Skeleton loading */
+  .vCardSkel{ display:flex; flex-direction:column; gap:10px; }
+  .skelThumb{ width:100%; aspect-ratio:16/9; border-radius:12px; background:var(--surface); }
+  .skelMeta{ display:flex; gap:11px; align-items:flex-start; }
+  .skelAvatar{ width:36px; height:36px; border-radius:999px; background:var(--surface); flex:0 0 auto; }
+  .skelLines{ flex:1; display:flex; flex-direction:column; gap:7px; padding-top:3px; }
+  .skelLine{ height:14px; border-radius:6px; background:var(--surface); width:92%; }
+  .skelLine.short{ width:56%; height:12px; }
+
+  /* Empty State */
+  .browseEmpty{
+    max-width:520px; margin:72px auto 0; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:12px; padding:12px;
+  }
+  .emptyIcon{
+    width:64px; height:64px; border-radius:18px;
+    background:var(--surface); color:var(--accent);
+    display:grid; place-items:center;
+  }
+  .emptyIcon svg{ width:32px; height:32px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .browseEmpty h2{ margin:4px 0 0; font-size:21px; font-weight:800; letter-spacing:-0.02em; }
+  .browseEmpty p{ margin:0; font-size:14.5px; color:var(--dim); line-height:1.55; }
+  .emptyActions{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:8px; }
+
+  /* ===== Watch View ===== */
+  .watchView{
+    max-width:1600px; margin:0 auto; padding:20px 24px 48px;
+    display:grid; grid-template-columns:minmax(0, 1fr) 370px; gap:24px;
+    align-items:start;
+  }
+  .watchTopNav{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .watchPlayerWrap{
+    position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
+    background:#000; border:1px solid var(--line);
+  }
+  .watchPlayerWrap.is-fullscreen{
+    position:fixed; inset:0; z-index:200;
+    width:100vw; height:100vh; height:100dvh;
+    aspect-ratio:auto; border:0; border-radius:0; background:#000;
+    display:flex; flex-direction:column;
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  body.watch-is-fullscreen{ overflow:hidden; }
+  .watchFsBar{
+    flex:0 0 auto;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:calc(8px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 8px calc(12px + env(safe-area-inset-left, 0px));
+    background:#111; border-bottom:1px solid rgba(255,255,255,0.14);
+  }
+  .watchFsBar[hidden]{ display:none; }
+  .watchFsAction{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:40px; padding:0 14px; border-radius:999px;
+    border:1px solid rgba(255,255,255,0.28);
+    background:rgba(255,255,255,0.12); color:#fff;
+    font-size:13.5px; font-weight:700; cursor:pointer;
+    white-space:nowrap; -webkit-tap-highlight-color:transparent;
+    transition:background 150ms ease;
+  }
+  .watchFsAction:hover,
+  .watchFsAction:active{ background:rgba(255,255,255,0.24); }
+  .watchFsAction.is-close{ background:rgba(255,0,51,0.85); border-color:transparent; }
+  .watchFsAction.is-close:hover,
+  .watchFsAction.is-close:active{ background:rgba(255,0,51,1); }
+  .watchFsAction svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  #watchFrame{ width:100%; height:100%; border:0; display:block; }
+  .watchPlayerWrap.is-fullscreen #watchFrame{ flex:1 1 auto; min-height:0; }
+  .watchTitle{
+    margin:14px 0 0; font-size:20px; font-weight:800; line-height:1.35; letter-spacing:-0.015em;
+  }
+  .watchMetaRow{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:14px; margin-top:12px;
+  }
+  .watchChannel{ display:flex; align-items:center; gap:11px; min-width:0; }
+  .watchChannelText{ min-width:0; }
+  .watchAuthor{ font-size:15px; font-weight:700; line-height:1.3; }
+  .watchMeta{ font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .watchActions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .ytActionBtn{
+    height:36px; display:inline-flex; align-items:center; gap:6px;
+    border:1px solid var(--line); border-radius:999px; padding:0 14px;
+    background:var(--surface); color:var(--txt); text-decoration:none;
+    font-size:13.5px; font-weight:600; cursor:pointer; white-space:nowrap;
+    transition:background 150ms ease, color 150ms ease;
+  }
+  .ytActionBtn:hover{ background:var(--surfaceHi); }
+  .ytActionBtn.accent{ background:var(--accent); border-color:transparent; color:#fff; }
+  .ytActionBtn.accent:hover{ filter:brightness(1.08); }
+  .ytActionBtn.is-saved{ background:var(--chipActiveBg); border-color:transparent; color:var(--chipActiveTxt); }
+  .ytActionBtn svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .quickServerBar{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding:9px 14px; margin:2px 0 14px; border-radius:10px;
+    background:var(--surface); border:1px solid var(--line);
+  }
+  .qsbLeft{ display:flex; align-items:center; gap:8px; flex:1 1 320px; min-width:0; flex-wrap:wrap; }
+  .qsbLabel{ font-size:12.5px; font-weight:700; color:var(--txt); white-space:nowrap; }
+  .qsbInput{
+    flex:1 1 200px; min-width:160px; max-width:340px; height:32px;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:0 10px; color:var(--txt); font-size:13px; outline:0;
+  }
+  .qsbInput:focus{ border-color:var(--accent); }
+  .qsbMsg{ font-size:12.5px; color:var(--dim); line-height:1.4; }
+  .qsbMsg.is-ok{ color:var(--ok); font-weight:600; }
+  .qsbMsg.is-err{ color:var(--bad); }
+
+  .watchDownloadPanel{
+    margin-top:16px; padding:16px; border-radius:12px;
+    background:var(--surface); border:1px solid var(--line);
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .wdlHead{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:12px; flex-wrap:wrap;
+  }
+  .wdlTitle{ margin:0; font-size:15px; font-weight:800; letter-spacing:-0.01em; }
+  .wdlSub{ margin:3px 0 0; font-size:12.5px; color:var(--dim); line-height:1.45; }
+  .wdlQualWrap{
+    display:flex; align-items:center; gap:8px; font-size:12.5px;
+    font-weight:600; color:var(--dim); white-space:nowrap;
+  }
+  .wdlQualWrap select{
+    height:32px; background:var(--panel); color:var(--txt);
+    border:1px solid var(--line); border-radius:8px; padding:0 10px;
+    font-size:13px; cursor:pointer; outline:0;
+  }
+  .wdlQualWrap select:focus{ border-color:var(--accent); }
+  .wdlRows{ display:flex; flex-direction:column; gap:8px; }
+  .wdlRow{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:8px 10px; border-radius:10px;
+    background:var(--panel); border:1px solid var(--line);
+    flex-wrap:wrap;
+  }
+  .wdlRowInfo{
+    display:flex; align-items:center; gap:10px;
+    flex:1 1 260px; min-width:0;
+  }
+  .wdlFmt{
+    width:82px; flex:0 0 auto;
+    font-size:12.5px; font-weight:700; color:var(--txt);
+    white-space:nowrap;
+  }
+  .wdlUrlInput{
+    flex:1; min-width:0; height:30px;
+    background:var(--bgSoft); border:1px solid var(--line); border-radius:7px;
+    padding:0 9px; color:var(--dim); font-size:12px;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    outline:0;
+  }
+  .wdlUrlInput:focus{ border-color:var(--accent); color:var(--txt); }
+  .wdlRowBtns{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .wdlRowBtns a.btn{ text-decoration:none; }
+  .wdlFoot{ font-size:12px; color:var(--dim); line-height:1.45; }
+  .wdlFoot code{
+    background:var(--panel); border:1px solid var(--line);
+    padding:1px 6px; border-radius:5px; font-size:11.5px; color:var(--txt);
+  }
+  .linkBtn{
+    border:0; background:transparent; padding:0; color:var(--accent);
+    font-size:12px; font-weight:600; cursor:pointer; text-decoration:underline;
+  }
+  .linkBtn:hover{ opacity:0.85; }
+  .vCardQuickActions{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+
+  .watchSide{ display:flex; flex-direction:column; gap:12px; min-width:0; }
+
+  .watchTopNav{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+
+  /* ===== Shorts View ===== */
+  .shortsView{
+    padding:20px 24px 48px;
+    display:flex; justify-content:center;
+  }
+  .shortsStage{
+    display:flex; align-items:flex-end; justify-content:center; gap:20px;
+    max-width:780px; width:100%; flex-wrap:wrap;
+  }
+  .shortsPlayerBox{
+    position:relative; width:min(360px, 100%); aspect-ratio:9/16;
+    border-radius:14px; overflow:hidden; background:#000;
+    border:1px solid var(--line); flex:0 0 auto;
+  }
+  #shortsFrame{ width:100%; height:100%; border:0; display:block; }
+  .shortsEmpty{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:12px; padding:24px;
+    text-align:center; background:var(--panel); color:var(--dim); font-size:13.5px; line-height:1.5;
+  }
+  .shortsEmpty code{ background:var(--surface); padding:1px 6px; border-radius:5px; color:var(--txt); }
+  .shortsControls{
+    flex:1 1 240px; min-width:220px;
+    display:flex; flex-direction:column; gap:12px; padding-bottom:6px;
+  }
+  .shortsTitle{ margin:0; font-size:18px; font-weight:800; line-height:1.35; }
+  .shortsAuthor{ margin:4px 0 0; font-size:13.5px; color:var(--dim); }
+  .shortsNavBtns, .shortsDlBtns{ display:flex; flex-wrap:wrap; gap:8px; }
+  .shortsDlBtns a.btn{ text-decoration:none; }
+
+  /* ===== WebView YouTube ===== */
+  .webviewView{
+    max-width:1440px; margin:0 auto; padding:18px 24px 48px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .webviewBar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .webviewBar a.btn{ text-decoration:none; }
+  .webviewUrlInput{
+    flex:1 1 280px; min-width:200px; height:40px;
+    background:var(--panel); border:1px solid var(--lineHi); border-radius:999px;
+    padding:0 16px; color:var(--txt); font-size:14px; outline:0;
+  }
+  .webviewUrlInput:focus{ border-color:#1a73e8; }
+  .webviewQuickBar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .webviewFrameWrap{
+    width:100%; aspect-ratio:16/9; max-height:72vh;
+    border-radius:12px; overflow:hidden; background:#000; border:1px solid var(--line);
+  }
+  #webviewFrame{ width:100%; height:100%; border:0; display:block; }
+  .webviewNotice{
+    padding:14px 16px; border-radius:12px;
+    background:var(--surface); border:1px solid var(--line);
+    font-size:13.5px; color:var(--dim); line-height:1.55;
+  }
+  .webviewNotice strong{ color:var(--txt); }
+  .webviewNotice code{ background:var(--panel); border:1px solid var(--line); padding:1px 6px; border-radius:5px; color:var(--txt); font-size:12px; }
+
+  /* ===== Floating Mini-Player ===== */
+  .miniPlayer{
+    position:fixed; right:18px; bottom:18px; z-index:50;
+    width:320px; max-width:calc(100vw - 24px);
+    border-radius:12px; overflow:hidden;
+    background:var(--panel); border:1px solid var(--lineHi);
+    box-shadow:0 16px 40px rgba(0,0,0,0.28);
+  }
+  .miniFrameWrap{ width:100%; aspect-ratio:16/9; background:#000; }
+  #miniPlayerFrame{ width:100%; height:100%; border:0; display:block; }
+  .miniBar{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:8px 10px;
+  }
+  .miniText{ flex:1; min-width:0; }
+  .miniTitle{
+    font-size:12.5px; font-weight:700; color:var(--txt);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .miniAuthor{
+    font-size:11.5px; color:var(--dim);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .miniBtns{ display:flex; align-items:center; gap:2px; flex:0 0 auto; }
+  .miniIconBtn{
+    width:28px; height:28px; border:0; border-radius:999px;
+    background:transparent; color:var(--txt); display:grid; place-items:center;
+    cursor:pointer; transition:background 150ms ease;
+  }
+  .miniIconBtn:hover{ background:var(--surface); }
+  .miniIconBtn svg{ width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .upNextHead{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .upNextTitle{ font-size:15px; font-weight:800; }
+  .upNextSub{ font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .upNextList{ display:flex; flex-direction:column; gap:10px; }
+  .upNextItem{
+    display:grid; grid-template-columns:160px minmax(0, 1fr); gap:10px;
+    border:0; border-radius:10px; padding:4px; background:transparent;
+    color:var(--txt); text-align:left; cursor:pointer;
+    transition:background 150ms ease;
+  }
+  .upNextItem:hover{ background:var(--surface); }
+  .upNextItem.is-active{ background:var(--surface); }
+  .upNextThumb{
+    position:relative; width:100%; aspect-ratio:16/9; border-radius:8px; overflow:hidden;
+    background:var(--surface);
+  }
+  .upNextThumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .upNextInfo{ display:flex; flex-direction:column; gap:4px; min-width:0; padding-top:2px; }
+  .upNextItemTitle{
+    font-size:13.5px; font-weight:700; line-height:1.32;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .upNextItemMeta{ font-size:12px; color:var(--dim); line-height:1.35; font-variant-numeric:tabular-nums; }
+  .upNextEmpty{ font-size:13px; color:var(--dim); line-height:1.5; margin:4px 0; }
+
+  /* ===== Converter View ===== */
+  .converterView{ padding:20px 18px 64px; }
+  .wrap{ max-width:840px; margin:0 auto; }
+  .convTopNav{ margin-bottom:8px; min-height:2px; }
+
+  .hero{ text-align:center; margin-bottom:24px; }
+  .mark{
+    width:52px; height:52px; margin:0 auto 14px; border-radius:15px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(140deg,var(--accent),var(--accent2));
+  }
+  .mark svg{ width:26px; height:26px; fill:#fff; }
+  .hero h1{ margin:0; font-size:clamp(24px,4.5vw,36px); font-weight:800; letter-spacing:-.025em; }
+  .hero h1 .to{ color:var(--dim); font-weight:500; }
+  .lede{ margin:10px auto 0; max-width:560px; color:var(--dim); font-size:14.5px; line-height:1.55; text-align:center; }
+  .lede code{ background:var(--surface); border:1px solid var(--line); padding:1px 6px; border-radius:6px; color:var(--txt); font-size:13px; }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:14px;
+  }
+
+  .inputRow{ display:flex; gap:9px; align-items:stretch; }
+  .field{
+    flex:1; min-width:0; display:flex; align-items:center; gap:9px;
+    background:var(--bgSoft); border:1px solid var(--line); border-radius:10px; padding:0 6px 0 12px;
+    transition:border-color 150ms ease;
+  }
+  .field:hover{ border-color:var(--lineHi); }
+  .field:focus-within{ border-color:var(--accent); }
+  .fieldIcon{ width:17px; height:17px; flex:0 0 auto; stroke:var(--dim); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .field:focus-within .fieldIcon{ stroke:var(--accent); }
+  #urlInput{
+    flex:1; min-width:0; background:transparent; border:0; outline:0;
+    color:var(--txt); font-size:14.5px; padding:12px 0;
+  }
+  #urlInput::placeholder{ color:var(--dim); }
+  .clearBtn{
+    flex:0 0 auto; width:24px; height:24px; display:grid; place-items:center;
+    border:0; border-radius:50%; background:var(--surface); color:var(--dim);
+    cursor:pointer;
+  }
+  .clearBtn:hover{ background:var(--surfaceHi); color:var(--txt); }
+  .clearBtn svg{ width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; }
+
+  .hintRow{ margin-top:9px; }
+  .urlHint{ font-size:12.5px; color:var(--dim); }
+  .urlHint.is-ok{ color:var(--ok); }
+  .urlHint.is-bad{ color:var(--bad); }
+  .srvRow{ display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .srvLabel{ font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); }
+  .srvInput{
+    flex:1 1 200px; min-width:0; background:var(--bgSoft); border:1px solid var(--line);
+    border-radius:9px; padding:7px 10px; outline:0; color:var(--txt); font-size:13px;
+  }
+  .srvInput:focus{ border-color:var(--accent); }
+  .srvStatus{ font-size:12.5px; color:var(--dim); flex:1 1 100%; line-height:1.5; }
+  .srvStatus:empty{ display:none; }
+  .srvStatus.is-ok{ color:var(--ok); }
+  .srvStatus.is-err{ color:var(--bad); }
+  .srvNote{ font-size:12px; color:var(--dim); flex:1 1 100%; line-height:1.5; }
+  .srvNote code{ background:var(--surface); padding:1px 5px; border-radius:5px; color:var(--txt); }
+
+  .btn{
+    border:1px solid var(--line); border-radius:10px; padding:0 16px; height:40px;
+    font-size:13.5px; font-weight:600; cursor:pointer;
+    color:var(--txt); background:var(--surface);
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    white-space:nowrap; transition:background 150ms ease, filter 150ms ease;
+  }
+  .btn:hover{ background:var(--surfaceHi); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .btn.primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border-color:transparent; color:#fff;
+  }
+  .btn.primary:hover{ filter:brightness(1.06); }
+  .btn.ghost{ background:transparent; color:var(--txt); }
+  .btn.ghost:hover{ background:var(--surface); }
+  .btn.wide{ width:100%; height:48px; font-size:15px; margin-top:14px; }
+  .btn.small{ padding:0 12px; height:30px; font-size:12.5px; border-radius:8px; }
+  .btn.primary.wide::before{
+    content:""; width:17px; height:17px; background:currentColor;
+    -webkit-mask:var(--dl) center/contain no-repeat;
+    mask:var(--dl) center/contain no-repeat;
+  }
+
+  #goBtn:disabled{ opacity:1; }
+  #goBtn:disabled::before{
+    content:""; width:14px; height:14px; border-radius:50%;
+    border:2px solid rgba(255,255,255,.35); border-top-color:#fff;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .error{
+    margin-top:12px; padding:11px 13px; border-radius:10px;
+    background:var(--badBg); border:1px solid var(--badLine);
+    color:var(--bad); font-size:13.5px; line-height:1.5;
+  }
+
+  .progressPanel{ padding:16px 16px 13px; }
+  .prow{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; }
+  .detailRow{ margin:8px 0 0; }
+  .stage{ font-size:13.5px; font-weight:700; }
+  .pct{ font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .bar{ height:7px; border-radius:99px; background:var(--surface); overflow:hidden; border:1px solid var(--line); }
+  #barFill{
+    height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .3s ease-out;
+  }
+  #barFill.indet{ width:38%; transition:none; animation:slide 1.15s cubic-bezier(.55,.1,.45,.9) infinite; }
+  @keyframes slide{ 0%{transform:translateX(-100%)} 100%{transform:translateX(365%)} }
+  .detail{ font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+
+  .videoPanel{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .thumbBox{
+    position:relative; width:168px; flex:0 0 auto; aspect-ratio:16/9;
+    border-radius:10px; overflow:hidden; background:var(--surface); border:1px solid var(--line);
+  }
+  .thumbBox img{ position:relative; z-index:1; width:100%; height:100%; object-fit:cover; display:block; opacity:0; transition:opacity .25s ease; }
+  .thumbBox img.loaded{ opacity:1; }
+  .thumbPlay{
+    position:absolute; z-index:2; left:50%; top:50%; width:36px; height:36px; margin:-18px 0 0 -18px;
+    display:grid; place-items:center; border-radius:50%;
+    background:rgba(0,0,0,.62); border:1px solid rgba(255,255,255,.32);
+  }
+  .thumbPlay svg{ width:18px; height:18px; fill:#fff; }
+  .vinfo{ flex:1; min-width:180px; display:flex; flex-direction:column; gap:6px; }
+  .vtitle{ font-size:15.5px; font-weight:700; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .vmeta{ font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+
+  .sectionLabel{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); font-weight:700; margin-bottom:12px; }
+  .sectionLabel .hint{ text-transform:none; letter-spacing:0; font-weight:500; opacity:.75; margin-left:6px; }
+  .resultHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .readyPill{
+    margin-bottom:12px; display:inline-flex; align-items:center;
+    font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:var(--ok); background:var(--okBg); border:1px solid var(--okLine);
+    border-radius:6px; padding:3px 9px;
+  }
+
+  .optGrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .optGrid.one{ grid-template-columns:minmax(0,1fr); }
+  .opt{ display:flex; flex-direction:column; gap:6px; }
+  .opt > span{ font-size:12px; color:var(--dim); font-weight:600; }
+  .opt select{
+    width:100%; background:var(--bgSoft); color:var(--txt); font-size:13.5px;
+    border:1px solid var(--line); border-radius:9px; padding:9px 30px 9px 10px; outline:0; cursor:pointer;
+    appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23606060' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 10px center; background-size:12px;
+  }
+  .opt select:focus{ border-color:var(--accent); }
+  .check{ display:flex; align-items:center; gap:9px; margin-top:13px; font-size:13px; color:var(--dim); cursor:pointer; }
+  .check:hover{ color:var(--txt); }
+  .check input{ width:16px; height:16px; accent-color:var(--accent); cursor:pointer; }
+
+  .wave{ width:100%; height:104px; display:block; border-radius:10px; background:var(--bgSoft); border:1px solid var(--line); cursor:pointer; }
+  #audioEl, #mp3AudioEl{ width:100%; margin-top:12px; height:40px; }
+  #videoEl{ width:100%; max-height:440px; display:block; border-radius:10px; background:#000; border:1px solid var(--line); }
+  .stats{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip{
+    font-size:12px; color:var(--dim); background:var(--surface); border:1px solid var(--line);
+    border-radius:7px; padding:4px 10px; font-variant-numeric:tabular-nums;
+  }
+  .chip b{ color:var(--txt); font-weight:700; }
+
+  .modeBar{ display:flex; gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:4px; margin-bottom:12px; }
+  .modeBtn{
+    flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:8px;
+    border:0; background:transparent; color:var(--dim);
+    font-size:13.5px; font-weight:600; padding:9px 8px; border-radius:8px; cursor:pointer;
+    white-space:nowrap; text-align:left;
+    transition:background 150ms ease, color 150ms ease;
+  }
+  .modeBtn .mIcon{ width:17px; height:17px; flex:0 0 auto; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .mText{ display:flex; flex-direction:column; line-height:1.2; min-width:0; }
+  .mText b{ font-weight:700; }
+  .mText i{ font-style:normal; font-size:11px; font-weight:500; opacity:.8; }
+  .modeBtn:hover{ color:var(--txt); }
+  .modeBtn.active{ background:var(--panel); color:var(--txt); box-shadow:0 1px 3px rgba(0,0,0,0.12); }
+
+  .note{ font-size:12.5px; color:var(--dim); line-height:1.55; margin:11px 0 0; }
+
+  .plHead{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; }
+  .plHeadText{ min-width:0; flex:1; }
+  .plHeadText .sectionLabel{ margin-bottom:6px; }
+  .plTitle{ font-size:16px; font-weight:700; line-height:1.35; }
+  .plNote{ font-size:12.5px; color:var(--warnTxt); margin-top:6px; line-height:1.5; }
+  .plActions{ display:flex; gap:6px; flex:0 0 auto; }
+  .plToolbar{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin:4px 0 10px; flex-wrap:wrap; }
+  .plCount{ font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .plBtns{ display:flex; gap:8px; align-items:center; }
+  .plStatus{ font-size:13px; color:var(--warnTxt); background:var(--warnBg); border:1px solid var(--warnLine); border-radius:10px; padding:9px 12px; margin-bottom:10px; line-height:1.5; }
+  .plStatus.is-ok{ color:var(--ok); background:var(--okBg); border-color:var(--okLine); }
+  .plStatus.is-err{ color:var(--bad); background:var(--badBg); border-color:var(--badLine); }
+  .plList{ display:flex; flex-direction:column; gap:6px; max-height:420px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:8px; background:var(--bgSoft); }
+  .plRow{ display:flex; align-items:center; gap:10px; padding:6px; border-radius:9px; cursor:pointer; border:1px solid transparent; transition:background 150ms ease; }
+  .plRow:hover{ background:var(--surface); }
+  .plRow.is-active{ border-color:var(--accent); background:var(--badBg); }
+  .plCheck{ width:16px; height:16px; flex:0 0 auto; accent-color:var(--accent); cursor:pointer; }
+  .plThumb{ width:96px; aspect-ratio:16/9; flex:0 0 auto; object-fit:cover; border-radius:7px; background:var(--surface); border:1px solid var(--line); }
+  .plInfo{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .plVideoTitle{ font-size:13.5px; font-weight:600; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .plVideoMeta{ font-size:12px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .plRowStatus{ flex:0 0 auto; font-size:11.5px; font-weight:700; color:var(--dim); min-width:68px; text-align:right; font-variant-numeric:tabular-nums; }
+  .plRowStatus.is-active{ color:var(--accent); }
+  .plRowStatus.is-done{ color:var(--ok); }
+  .plRowStatus.is-error{ color:var(--bad); }
+  .plGetBtn{ flex:0 0 auto; }
+
+  .setup summary{ cursor:pointer; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); font-weight:700; }
+  .setup summary span{ text-transform:none; letter-spacing:0; font-weight:500; opacity:.75; margin-left:6px; }
+  .setup ol{ margin:12px 0 0; padding-left:22px; font-size:13.5px; line-height:1.9; color:var(--txt); }
+  .setup code{ background:var(--surface); border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size:12.5px; }
+
+  .foot{ color:var(--dim); font-size:12px; line-height:1.6; text-align:center; margin:24px auto 0; max-width:620px; }
+
+  /* ===== Responsive ===== */
+  @media (max-width:1180px){
+    .videoGrid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .watchView{ grid-template-columns:minmax(0, 1fr); }
+    .upNextItem{ grid-template-columns:168px minmax(0, 1fr); }
+  }
+
+  @media (max-width:960px){
+    .sidebar{
+      transform:translateX(-100%);
+      box-shadow:0 16px 40px rgba(0,0,0,0.22);
+    }
+    .appShell.sidebar-open .sidebar{ transform:translateX(0); }
+    .appShell.sidebar-collapsed .sidebar{ width:var(--sidebarW); padding:12px 10px 20px; }
+    .appShell.sidebar-collapsed .sideHeading,
+    .appShell.sidebar-collapsed .sideDivider,
+    .appShell.sidebar-collapsed .sideFoot{ display:block; }
+    .appShell.sidebar-collapsed .sideItem{
+      flex-direction:row; gap:16px; padding:10px 12px; font-size:14px; text-align:left; white-space:nowrap;
+    }
+    .mainContent,
+    .appShell.sidebar-collapsed .mainContent{ margin-left:0; }
+  }
+
+  @media (max-width:680px){
+    .topbar{ padding:0 10px; gap:8px; }
+    .brandText, .brandRegion{ display:none; }
+    .topActionBtn span{ display:none; }
+    .topActionBtn{ padding:0 10px; }
+    .searchSubmit{ width:46px; }
+    .browseView{ padding:0 14px 40px; }
+    .watchView{ padding:14px 14px 40px; }
+    .videoGrid{ grid-template-columns:minmax(0, 1fr); gap:22px; }
+    .inputRow{ flex-wrap:wrap; }
+    .field{ flex:1 1 100%; }
+    #pasteBtn{ flex:0 0 auto; }
+    #goBtn{ flex:1 1 auto; }
+    .optGrid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .thumbBox{ width:120px; }
+    .mText i{ display:none; }
+    .plThumb{ width:76px; }
+    .plRowStatus{ min-width:0; }
+    .plHead{ flex-direction:column; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:0.01ms !important;
+      transition-duration:0.01ms !important;
+    }
+  }
+</style>
+
+<div id="miniPlayer" class="miniPlayer" hidden aria-label="Trình phát thu nhỏ">
+  <div class="miniFrameWrap">
+    <iframe
+      id="miniPlayerFrame"
+      title="Trình phát video thu nhỏ"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+  <div class="miniBar">
+    <div class="miniText">
+      <div id="miniTitle" class="miniTitle"></div>
+      <div id="miniAuthor" class="miniAuthor"></div>
+    </div>
+    <div class="miniBtns">
+      <button id="miniExpandBtn" class="miniIconBtn" type="button" title="Mở rộng" aria-label="Mở rộng trình phát">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+      <button id="miniCloseBtn" class="miniIconBtn" type="button" title="Đóng" aria-label="Đóng trình phát thu nhỏ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/app.js?v=18"></script>
+</body>
+</html>

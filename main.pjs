@@ -1,0 +1,36 @@
+$meta
+  title = YouTube to WAV, MP3 & MP4 Converter
+  description = Paste a YouTube link and get the audio as an uncompressed .wav, a ready .mp3, or the video as an .mp4. A tiny yt-dlp server on your own machine resolves the media (see src/yt-dlp-server/README.md), then WAV is encoded on your device while MP3 and MP4 arrive finished.
+  tags = youtube, wav, mp3, mp4, video, audio, converter, downloader, music, lossless, tool, yt-dlp
+  header
+    mode = minimal
+
+// Backend: a tiny yt-dlp server you run yourself (src/yt-dlp-server/server.py),
+// which the page reaches with a plain fetch (it serves CORS `*`). Protocol:
+//   GET {ytdlpApi}/api/health   -> {ok,ytdlp,ffmpeg}
+//   GET {ytdlpApi}/api/info?url=<youtube url>     -> {id,title,duration,thumbnail,author}
+//   GET {ytdlpApi}/api/playlist?url=<playlist url> -> {id,title,author,countText,videos[],truncated}
+//   GET {ytdlpApi}/api/audio?url=<youtube url>     best m4a audio, byte stream (WAV source)
+//   GET {ytdlpApi}/api/mp3?url=<youtube url>       128 kbps MP3 byte stream (needs ffmpeg server-side)
+//   GET {ytdlpApi}/api/video?url=<youtube url>&q=720  merged MP4 at/below q (needs ffmpeg for the merge)
+// The address below is only the default: the page's "yt-dlp server" field
+// overrides it per-browser (localStorage "yt-media-tool.ytdlpApi").
+// Playlists never touch YouTube from the browser: yt-dlp's --flat-playlist
+// lists the tracks (capped at maxPlaylistVideos), then each track goes
+// through the same single-video pipeline above.
+// See src/README.md before changing any of this.
+ytdlpApi = http://localhost:8765
+maxSeconds = 900
+maxVideoMb = 400
+maxPlaylistVideos = 200
+// How many playlist tracks convert at the same time. 0 = no limit, i.e. every
+// selected track starts immediately. Set a number to cap it if a huge batch
+// runs out of memory.
+batchConcurrency = 0
+// Batch runs pack every finished file into one .zip at the end (a built-in
+// STORE-only ZIP writer — media is already compressed). Past this many MB the
+// files are saved individually instead, since a plain .zip tops out at 4 GB.
+maxZipMb = 3500
+// How long the quick metadata calls (/api/info, /api/playlist, /api/health)
+// may take before they give up. Media downloads themselves are unbounded.
+requestTimeoutMs = 30000

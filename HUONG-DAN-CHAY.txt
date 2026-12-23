@@ -1,0 +1,40 @@
+HUONG DAN CHAY - YouTube to WAV / MP3 / MP4
+=============================================
+
+Trang web KHONG tu tai duoc YouTube. No can mot server nho (server.py)
+chay tren MAY CUA BAN, cung thiet bi voi trinh duyet mo trang web.
+
+1. CAI DAT (lam 1 lan)
+   - Cai Python 3.9+ tu https://www.python.org
+   - Cai ffmpeg tu https://ffmpeg.org/download.html
+     (bat buoc cho MP3 va MP4 ghep; WAV thuong chay duoc khong can)
+   - Mo terminal / Command Prompt, go:
+         pip install yt-dlp
+
+2. CHAY SERVER
+   - Giai nen file zip nay.
+   - Vao thu muc src/yt-dlp-server/ (noi co server.py)
+   - Chay:
+         python server.py
+     (neu Windows khong nhan "python" thi thu:  py server.py)
+   - Thay bao dang nghe o http://localhost:8765 la duoc.
+   - Giu cua so terminal nay MO trong luc dung web.
+
+3. DUNG TRANG WEB
+   - Mo generator tren Perchance trong cung may nay.
+   - O "YT-DLP SERVER" de mac dinh http://localhost:8765, bam TEST.
+     Hien phien ban yt-dlp + ffmpeg la OK.
+   - Dan link YouTube, chon WAV / MP3 / MP4, bam Convert, roi Download.
+   - Playlist: dan link playlist, tich cac video muon lay,
+     bam "Download selected" (gom thanh 1 file .zip).
+
+LOI THUONG GAP
+- "Can't reach the yt-dlp server": server chua chay, chay khac may
+  voi trinh duyet, hoac dang chay ban server.py cu. Tat (Ctrl+C)
+  roi chay lai ban moi nhat, bam Test lai.
+- MP3 / MP4 loi: chua cai ffmpeg hoac ffmpeg chua co trong PATH
+  (thu: ffmpeg -version). Cai xong phai khoi dong lai server.
+- BrokenPipeError trong log: vo hai, bo qua.
+
+Loi khoe: dung dua server nay ra internet cong cong (no khong co mat khau).
+Chi tai noi dung ban co quyen tai.

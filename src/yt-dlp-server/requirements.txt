@@ -1,0 +1,4 @@
+yt-dlp (https://github.com/yt-dlp/yt-dlp) is the only hard requirement.
+ffmpeg (https://ffmpeg.org) is required for `.mp3` audio and for merged
+`.mp4` video (up to 2160p 4K, muxed; needs ffmpeg above 360p); plain audio for `.wav`
+works without it.
